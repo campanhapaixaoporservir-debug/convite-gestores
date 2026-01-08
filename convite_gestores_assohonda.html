@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Convite | Programa de Desenvolvimento para Gestores</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: linear-gradient(135deg, #b30000, #ff4d4d);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    .card {
+        background: rgba(0,0,0,0.25);
+        padding: 40px;
+        border-radius: 16px;
+        max-width: 520px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        z-index: 2;
+    }
+
+    h1 {
+        font-size: 26px;
+        margin-bottom: 12px;
+    }
+
+    h2 {
+        font-size: 20px;
+        margin: 10px 0;
+        font-weight: normal;
+    }
+
+    p {
+        font-size: 16px;
+        margin-top: 20px;
+    }
+
+    .date {
+        margin-top: 25px;
+        font-size: 20px;
+        font-weight: bold;
+        background: #ffffff;
+        color: #b30000;
+        padding: 12px 20px;
+        border-radius: 30px;
+        display: inline-block;
+    }
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="card">
+    <h1>Gestores do Ceará</h1>
+
+    <h2>
+        Vem aí o <strong>Módulo I</strong><br>
+        do Programa de Desenvolvimento para Gestores
+    </h2>
+
+    <h2>Regional NE I – Assohonda</h2>
+
+    <p>Em breve, mais detalhes.</p>
+
+    <div class="date">
+        29 e 30 de janeiro
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+    const duration = 2 * 1000;
+    const end = Date.now() + duration;
+
+    (function frame() {
+        confetti({
+            particleCount: 6,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0 }
+        });
+        confetti({
+            particleCount: 6,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1 }
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    })();
+</script>
+
+</body>
+</html>
